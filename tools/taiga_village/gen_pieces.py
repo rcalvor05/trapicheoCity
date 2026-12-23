@@ -23,6 +23,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "src/main/resources/data/trapicheocity/structure/city/taiga")
 META = os.path.join(ROOT, "src/main/resources/data/trapicheocity/city/taiga/pieces.json")
 
+# Profesión de los aldeanos que genera la villa: pazguato = aldeano verde, sin puesto de trabajo (los Dealers de
+# Trapicheo son solo algunos aldeanos verdes). Cambiar aquí y regenerar, o editar "villager_profession" en pieces.json.
+VILLAGER_PROFESSION = "minecraft:nitwit"
+
 N, E_, S, W = "north", "east", "south", "west"
 OPP = {N: S, S: N, E_: W, W: E_}
 DIRV = {N: (0, -1), S: (0, 1), E_: (1, 0), W: (-1, 0)}
@@ -161,8 +165,10 @@ def house_shell(core_w, core_d, door_x, windows=True, wall_h=3):
             if zl == zr:
                 v.set(x, y, zl, "spruce_planks")
             else:
-                v.set(x, y, zl, stair("spruce", "north"))
-                v.set(x, y, zr, stair("spruce", "south"))
+                # `facing` de una escalera = hacia donde mira el jugador al colocarla, y ahí queda
+                # el lado ALTO. El alero norte sube hacia el sur (facing=south) y viceversa.
+                v.set(x, y, zl, stair("spruce", "south"))
+                v.set(x, y, zr, stair("spruce", "north"))
         if j >= 1:
             for z in range(zl + 1, zr):
                 for x in (x0, x1):
@@ -231,8 +237,9 @@ def large_extras(v, ix0, ix1, iz0, iz1, door_x, cw, cd):
     mx = (ix0 + ix1) // 2
     v.set(mx, 1, iz1 - 2, "spruce_fence")
     v.set(mx, 2, iz1 - 2, "spruce_pressure_plate")
-    v.set(mx - 1, 1, iz1 - 2, stair("spruce", "east"))
-    v.set(mx + 1, 1, iz1 - 2, stair("spruce", "west"))
+    # taburetes: el respaldo (lado alto) queda lejos de la mesa
+    v.set(mx - 1, 1, iz1 - 2, stair("spruce", "west"))
+    v.set(mx + 1, 1, iz1 - 2, stair("spruce", "east"))
     v.set(ix0, 1, iz0 + 2, "barrel[facing=up]")
 
 
@@ -456,7 +463,7 @@ def main():
     ]
     os.makedirs(os.path.dirname(META), exist_ok=True)
     with open(META, "w") as f:
-        json.dump({"style": "taiga_village", "pieces": pieces}, f, indent=2)
+        json.dump({"style": "taiga_village", "villager_profession": VILLAGER_PROFESSION, "pieces": pieces}, f, indent=2)
         f.write("\n")
     print("piezas:", ", ".join(p["id"] for p in pieces))
 

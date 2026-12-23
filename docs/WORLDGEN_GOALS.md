@@ -8,7 +8,7 @@ Tracks the active objective: implement the architecture in `city-worldgen-archit
 - [x] Phase 4 - replace old lamps: legacy `isLamp/getLamp` removed from terrain mixin; eight fixed lamp placements per straight street chunk; same absolute Y; daylight detector state moved into the NBT template.
 - [x] Phase 5 - extend asset library: bench/bin/statue templates registered in catalog; independent fixed bench/bin/statue scatters; `GridScatter` and deterministic `RandomScatter` available; collision policy applied in registration order.
 
-- [x] Phase 6 - villa de taiga sobre las mesetas: `MesaDistrictStyle` (estilo de meseta, abierto/cerrado; `TaigaVillageStyle` es la primera implementación y una ciudad con edificios sería otra elegida con `CityConfig.mesaStyle`), planificador puro y determinista por meseta (`MesaPlan`), `MesaDistrictDecorator` que lo ejecuta recortado por chunk, 15 plantillas NBT generadas por `tools/taiga_village/gen_pieces.py`, aldeanos de taiga con camas/puertas/puestos de trabajo/campana, tests JUnit y validación en servidor.
+- [x] Phase 6 - villa de taiga sobre las mesetas: `MesaDistrictStyle` (estilo de meseta, abierto/cerrado; `TaigaVillageStyle` es la primera implementación y una ciudad con edificios sería otra elegida con `CityConfig.mesaStyle`), planificador puro y determinista por meseta (`MesaPlan`), `MesaDistrictDecorator` que lo ejecuta recortado por chunk, 15 plantillas NBT generadas por `tools/taiga_village/gen_pieces.py`, aldeanos verdes de taiga (pazguatos, `villager_profession` en `pieces.json`) con camas/puertas/campana, tejados a dos aguas verificados por `RoofShapeTest`, tests JUnit y validación en servidor.
 
 ## Phase 6 - villa de taiga
 
@@ -37,7 +37,7 @@ baja a la calle: 180 columnas por meseta que el distrito no toca. El plano de la
   suelo igual al plan, sin bloques flotando, nada sobre las escaleras, camas/puertas, campana única, puertas alcanzables
   por caminos, aldeanos de taiga y un solo paso de decoración por chunk. **Pendiente de ejecutar**: el servidor de
   desarrollo exige aceptar la EULA (`run-validate/eula.txt` con `eula=true`), y no se aceptó por nadie.
-- [ ] Vista en cliente (estética, iluminación, que los aldeanos reclamen camas y puestos).
+- [ ] Vista en cliente (estética, iluminación, que los aldeanos verdes (pazguatos) duerman en las camas y no busquen puestos).
 
 ## Repeatable status checks
 

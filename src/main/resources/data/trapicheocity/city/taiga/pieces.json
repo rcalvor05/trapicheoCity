@@ -1,5 +1,6 @@
 {
   "style": "taiga_village",
+  "villager_profession": "minecraft:nitwit",
   "pieces": [
     {
       "id": "well",

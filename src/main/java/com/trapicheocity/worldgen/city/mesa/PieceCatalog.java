@@ -16,10 +16,15 @@ import java.util.Map;
 
 /** Catálogo de piezas de un estilo, leído de un {@code pieces.json} del classpath. */
 public final class PieceCatalog {
-    private final Map<String, PieceSpec> pieces;
+    /** Profesión por defecto de los aldeanos de la villa: pazguato (aldeano verde, sin puesto de trabajo). */
+    public static final String DEFAULT_VILLAGER_PROFESSION = "minecraft:nitwit";
 
-    private PieceCatalog(Map<String, PieceSpec> pieces) {
+    private final Map<String, PieceSpec> pieces;
+    private final String villagerProfession;
+
+    private PieceCatalog(Map<String, PieceSpec> pieces, String villagerProfession) {
         this.pieces = pieces;
+        this.villagerProfession = villagerProfession;
     }
 
     public static PieceCatalog load(String classpathResource) {
@@ -42,10 +47,20 @@ public final class PieceCatalog {
                         o.get("beds").getAsInt(), List.copyOf(villagers), o.get("singleChunk").getAsBoolean());
                 map.put(spec.id(), spec);
             }
-            return new PieceCatalog(Map.copyOf(map));
+            String profession = root.has("villager_profession")
+                    ? root.get("villager_profession").getAsString() : DEFAULT_VILLAGER_PROFESSION;
+            if (!profession.contains(":")) {
+                profession = "minecraft:" + profession;
+            }
+            return new PieceCatalog(Map.copyOf(map), profession);
         } catch (IOException ex) {
             throw new IllegalStateException("Cannot read piece catalog " + classpathResource, ex);
         }
+    }
+
+    /** Id de la profesión de los aldeanos de la villa (por defecto {@code minecraft:nitwit}, aldeano verde). */
+    public String villagerProfession() {
+        return villagerProfession;
     }
 
     public PieceSpec get(String id) {

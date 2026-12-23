@@ -17,3 +17,15 @@ comprueban que plantillas y `pieces.json` coinciden y que todos los bloques exis
 
 Para una pieza nueva: una función `make_*` en el script que devuelva su entrada de `pieces.json`, añadirla a `main()`
 y, si debe usarse, a la receta de `TaigaVillageStyle`.
+
+## Aldeanos de la villa
+
+Los aldeanos que aparecen en las casas son **aldeanos verdes** (pazguatos, `minecraft:nitwit`, adultos, túnica de
+taiga): no reclaman puestos de trabajo ni cambian de oficio, para que en el mod de Trapicheo solo algunos sean Dealers.
+La profesión sale de `"villager_profession"` en `pieces.json` (constante `VILLAGER_PROFESSION` de `gen_pieces.py`);
+cámbiala por otra profesión (`minecraft:farmer`, …) para variar. Las camas siguen en las casas.
+
+## Tejados
+
+Las escaleras de cada vertiente llevan el `facing` hacia la **cumbrera** (el `facing` de una escalera es el lado alto:
+el alero norte lleva `facing=south`). `RoofShapeTest` lo comprueba cargando cada plantilla con el registro real.

@@ -11,10 +11,13 @@ import com.trapicheocity.worldgen.city.asset.ScatterRandom;
 import com.trapicheocity.worldgen.city.chunk.ChunkDecorator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -140,6 +143,8 @@ public final class MesaDistrictDecorator implements ChunkDecorator {
     }
 
     private void spawnVillagers(WorldGenLevel level, MesaPlan plan, MesaSite site, int minX, int minZ, int surfaceY) {
+        ResourceKey<VillagerProfession> profession = ResourceKey.create(Registries.VILLAGER_PROFESSION,
+                Identifier.parse(style.catalog().villagerProfession()));
         for (MesaPlan.VillagerSpawn spawn : plan.villagers()) {
             int wx = site.originX() + spawn.lx();
             int wz = site.originZ() + spawn.lz();
@@ -154,8 +159,11 @@ public final class MesaDistrictDecorator implements ChunkDecorator {
             villager.setPos(wx + 0.5, surfaceY + 1, wz + 0.5);
             villager.setYRot((ScatterRandom.mix64(pos.asLong()) & 3) * 90.0F);
             villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
-            // Aldeanos de taiga (finalizeSpawn los saca del bioma, que aquí es city).
-            villager.setVillagerData(villager.getVillagerData().withType(level.registryAccess(), VillagerType.TAIGA));
+            // Aldeanos de taiga (finalizeSpawn los saca del bioma, que aquí es city) con la profesión del catálogo:
+            // pazguatos (aldeano verde) por defecto, que no reclaman puestos de trabajo ni cambian de oficio.
+            villager.setVillagerData(villager.getVillagerData()
+                    .withType(level.registryAccess(), VillagerType.TAIGA)
+                    .withProfession(level.registryAccess(), profession));
             villager.setPersistenceRequired();
             level.addFreshEntityWithPassengers(villager);
         }

@@ -272,5 +272,11 @@ final class VillageRuntimeValidation {
             if (!v.getVillagerData().type().is(VillagerType.TAIGA)) notTaiga++;
         }
         check(notTaiga == 0, "village: all villagers are taiga villagers (" + notTaiga + " are not)");
+        String expected = new com.trapicheocity.worldgen.city.mesa.TaigaVillageStyle().catalog().villagerProfession();
+        int wrongProfession = 0;
+        for (Villager v : found) {
+            if (!v.getVillagerData().profession().unwrapKey().map(k -> k.identifier().toString()).orElse("").equals(expected)) wrongProfession++;
+        }
+        check(wrongProfession == 0, "village: all villagers have profession " + expected + " (" + wrongProfession + " differ)");
     }
 }
