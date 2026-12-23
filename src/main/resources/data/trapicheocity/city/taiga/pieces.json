@@ -1,0 +1,217 @@
+{
+  "style": "taiga_village",
+  "pieces": [
+    {
+      "id": "well",
+      "kind": "plaza",
+      "w": 6,
+      "d": 6,
+      "h": 6,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "singleChunk": false
+    },
+    {
+      "id": "house_small",
+      "kind": "house",
+      "w": 8,
+      "d": 8,
+      "h": 8,
+      "frontX": 4,
+      "beds": 1,
+      "villagers": [
+        [
+          4,
+          5
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "house_medium",
+      "kind": "house",
+      "w": 10,
+      "d": 8,
+      "h": 8,
+      "frontX": 5,
+      "beds": 2,
+      "villagers": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "house_large",
+      "kind": "house",
+      "w": 12,
+      "d": 9,
+      "h": 9,
+      "frontX": 6,
+      "beds": 3,
+      "villagers": [
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "library",
+      "kind": "workshop",
+      "w": 10,
+      "d": 8,
+      "h": 8,
+      "frontX": 5,
+      "beds": 1,
+      "villagers": [
+        [
+          5,
+          5
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "smithy",
+      "kind": "workshop",
+      "w": 10,
+      "d": 8,
+      "h": 8,
+      "frontX": 5,
+      "beds": 1,
+      "villagers": [
+        [
+          5,
+          5
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "storehouse",
+      "kind": "workshop",
+      "w": 10,
+      "d": 8,
+      "h": 8,
+      "frontX": 5,
+      "beds": 1,
+      "villagers": [
+        [
+          5,
+          5
+        ]
+      ],
+      "singleChunk": true
+    },
+    {
+      "id": "farm_wheat",
+      "kind": "farm",
+      "w": 11,
+      "d": 9,
+      "h": 3,
+      "frontX": 5,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "farm_veg",
+      "kind": "farm",
+      "w": 11,
+      "d": 9,
+      "h": 3,
+      "frontX": 5,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "paddock",
+      "kind": "garden",
+      "w": 11,
+      "d": 9,
+      "h": 3,
+      "frontX": 5,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": true
+    },
+    {
+      "id": "lamp_post",
+      "kind": "lamp",
+      "w": 1,
+      "d": 1,
+      "h": 5,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "tree_small",
+      "kind": "tree",
+      "w": 5,
+      "d": 5,
+      "h": 9,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "tree_tall",
+      "kind": "tree",
+      "w": 7,
+      "d": 7,
+      "h": 12,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "haystack",
+      "kind": "decor",
+      "w": 3,
+      "d": 2,
+      "h": 3,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    },
+    {
+      "id": "woodpile",
+      "kind": "decor",
+      "w": 4,
+      "d": 2,
+      "h": 3,
+      "frontX": null,
+      "beds": 0,
+      "villagers": [],
+      "singleChunk": false
+    }
+  ]
+}
