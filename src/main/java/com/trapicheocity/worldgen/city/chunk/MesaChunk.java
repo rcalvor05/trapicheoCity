@@ -8,13 +8,15 @@ import com.trapicheocity.worldgen.city.base.GenerationLayer;
 import com.trapicheocity.worldgen.city.base.MesaGenerator;
 import com.trapicheocity.worldgen.city.base.SolidGenerator;
 import com.trapicheocity.worldgen.city.base.StairGenerator;
+import com.trapicheocity.worldgen.city.mesa.MesaDistrictDecorator;
+import com.trapicheocity.worldgen.city.mesa.MesaDistrictStyles;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
 
 public final class MesaChunk extends CityChunkType {
-    private MesaChunk(ChunkBaseGenerator base, List<AssetScatter> scatters) {
-        super(base, scatters);
+    private MesaChunk(ChunkBaseGenerator base, List<AssetScatter> scatters, List<ChunkDecorator> decorators) {
+        super(base, scatters, decorators);
     }
 
     public static MesaChunk create(CityConfig config) {
@@ -28,6 +30,7 @@ public final class MesaChunk extends CityChunkType {
                 new GenerationLayer(ctx -> h + m, ctx -> ctx.chunk().getMinY() + ctx.chunk().getHeight(),
                         new AirGenerator())
         ), List.of(new StairGenerator()));
-        return new MesaChunk(base, List.of());
+        // Lo que se construye encima lo decide el estilo de meseta configurado (villa de taiga por defecto).
+        return new MesaChunk(base, List.of(), List.of(new MesaDistrictDecorator(config, MesaDistrictStyles.byId(config.mesaStyle()))));
     }
 }

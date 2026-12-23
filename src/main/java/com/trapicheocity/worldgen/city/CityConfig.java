@@ -9,7 +9,9 @@ public record CityConfig(
         int stairBottom,
         int stairTop,
         int stairLength,
-        int lampHeight
+        int lampHeight,
+        /** Id del {@code MesaDistrictStyle} que construye sobre las mesetas ("taiga_village"; la ciudad futura será otro id). */
+        String mesaStyle
 ) {
     public static CityConfig defaults() {
         int cityHeight = 64;
@@ -22,7 +24,7 @@ public record CityConfig(
         int stairLength = stairTop - stairBottom;
         int lampHeight = cityHeight + 5;
         return new CityConfig(cityHeight, mesaRange, mesaHeight, aceraWidth, stairWidth,
-                stairBottom, stairTop, stairLength, lampHeight);
+                stairBottom, stairTop, stairLength, lampHeight, "taiga_village");
     }
 
     public int periodBlocks() {

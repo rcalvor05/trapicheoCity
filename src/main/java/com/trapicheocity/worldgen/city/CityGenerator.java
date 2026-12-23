@@ -130,5 +130,8 @@ public final class CityGenerator {
             assetPlacer.place(ctx, placement, pendingPlacement.scatterId());
             acceptedBounds.add(planned.bounds());
         }
+        for (var decorator : plan.type().decorators()) {
+            decorator.decorate(ctx, assetPlacer);
+        }
     }
 }

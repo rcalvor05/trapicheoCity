@@ -33,6 +33,30 @@ public final class AssetPlacer {
         return placed ? AssetPlacementResult.ok(planned.bounds()) : AssetPlacementResult.FAILED;
     }
 
+    /**
+     * Escribe una plantilla recortada a {@code clip} (normalmente el chunk en decoración). Sirve para piezas que
+     * ocupan varios chunks: cada chunk escribe solo su parte, así nada se corta mal ni se coloca dos veces.
+     * No actualiza formas de bloques vecinos (la plantilla ya guarda sus conexiones), por lo que no escribe fuera de {@code clip}.
+     *
+     * @param origin posición de mundo de la celda (0,0,0) de la plantilla, antes de girar (pivote en 0,0,0)
+     * @return false si falta la plantilla
+     */
+    public boolean placeClipped(DecorationContext ctx, AssetDefinition def, BlockPos origin, Rotation rotation,
+                                BoundingBox clip, long seed) {
+        var optional = ctx.level().getLevel().getStructureTemplateManager().get(def.templateId());
+        if (optional.isEmpty()) {
+            TrapLog.warn("Missing city template: " + def.templateId());
+            return false;
+        }
+        StructurePlaceSettings settings = new StructurePlaceSettings()
+                .setRotation(rotation)
+                .setRotationPivot(BlockPos.ZERO)
+                .setIgnoreEntities(true)
+                .setKnownShape(true)
+                .setBoundingBox(clip);
+        return optional.get().placeInWorld(ctx.level(), origin, origin, settings, RandomSource.create(seed), Block.UPDATE_CLIENTS);
+    }
+
     public PlannedPlacement plan(DecorationContext ctx, AssetPlacement placement, String scatterId) {
         AssetDefinition def = catalog.get(placement.assetId());
 
