@@ -8,6 +8,37 @@ Tracks the active objective: implement the architecture in `city-worldgen-archit
 - [x] Phase 4 - replace old lamps: legacy `isLamp/getLamp` removed from terrain mixin; eight fixed lamp placements per straight street chunk; same absolute Y; daylight detector state moved into the NBT template.
 - [x] Phase 5 - extend asset library: bench/bin/statue templates registered in catalog; independent fixed bench/bin/statue scatters; `GridScatter` and deterministic `RandomScatter` available; collision policy applied in registration order.
 
+- [x] Phase 6 - villa de taiga sobre las mesetas: `MesaDistrictStyle` (estilo de meseta, abierto/cerrado; `TaigaVillageStyle` es la primera implementación y una ciudad con edificios sería otra elegida con `CityConfig.mesaStyle`), planificador puro y determinista por meseta (`MesaPlan`), `MesaDistrictDecorator` que lo ejecuta recortado por chunk, 15 plantillas NBT generadas por `tools/taiga_village/gen_pieces.py`, aldeanos de taiga con camas/puertas/puestos de trabajo/campana, tests JUnit y validación en servidor.
+
+## Phase 6 - villa de taiga
+
+Geometría de una meseta (`CityLayout`): 64x64 bloques (4x4 chunks) con superficie en y=71 (`cityHeight + mesaHeight - 1`),
+rodeada de calles de un chunk. En cada esquina hay una escalera en L de 3 de ancho (landing 3x3 + dos tramos de 3x6) que
+baja a la calle: 180 columnas por meseta que el distrito no toca. El plano de la villa se alinea con la rejilla de chunks:
+
+- Anillo exterior de 1 bloque con valla; calles de 2 bloques en las fronteras entre chunks; 16 parcelas de 14x14 (una por chunk);
+  plaza central de 6x6 con pozo y campana.
+- Cada parcela recibe una pieza principal (casa pequeña/mediana/grande, biblioteca, herrería, almacén, granja de trigo o
+  de verduras, corral) con la puerta hacia una calle y camino de entrada, o una arboleda; más relleno (farolas, árboles,
+  pajares, leña). Lo demás es césped/podzol/tierra con hierba, helechos, flores y arbustos.
+- Cobertura: cada columna utilizable (dentro del bioma city y fuera de escaleras) recibe zona + suelo; las que no son
+  utilizables no se tocan. El plan debe tener >= 95 % de columnas "construidas o decoradas" (se comprueba en tests y en el servidor).
+- Sin cortes ni duplicados: cada chunk de la meseta recalcula el plan (función pura de semilla + meseta + máscara de bioma)
+  y escribe solo su parte (`AssetPlacer.placeClipped` recorta la plantilla al chunk). Las casas y talleres caben en una
+  parcela (= un chunk), así que camas y puertas nunca se parten; solo el pozo cruza chunks y no tiene bloques de dos mitades.
+
+### Estado de las comprobaciones
+
+- [x] `./gradlew test --offline`: 40 semillas x 4 mesetas con máscara completa (cobertura, sin solapes, nada sobre escaleras,
+  casas con cama, puerta con camino hasta la plaza, piezas con puertas dentro de un chunk), máscara parcial de bioma,
+  determinismo por semilla, plantillas vs `pieces.json`, bloques válidos con el registro real y giros de caja/puerta
+  idénticos a `StructureTemplate` en los cuatro giros.
+- [ ] `./gradlew runCityValidate --offline` (`VillageRuntimeValidation`): genera una meseta real y comprueba cobertura >= 95 %,
+  suelo igual al plan, sin bloques flotando, nada sobre las escaleras, camas/puertas, campana única, puertas alcanzables
+  por caminos, aldeanos de taiga y un solo paso de decoración por chunk. **Pendiente de ejecutar**: el servidor de
+  desarrollo exige aceptar la EULA (`run-validate/eula.txt` con `eula=true`), y no se aceptó por nadie.
+- [ ] Vista en cliente (estética, iluminación, que los aldeanos reclamen camas y puestos).
+
 ## Repeatable status checks
 
 ```bash

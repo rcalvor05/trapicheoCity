@@ -79,6 +79,7 @@ public final class CityRuntimeValidation {
 
         checkOutsideCity(outside);
         checkPlaceTemplate(server, level, mesa);
+        VillageRuntimeValidation.run(level);
 
         finish();
     }
@@ -221,8 +222,8 @@ public final class CityRuntimeValidation {
                 if (LAYOUT.stairInfo(wx, wz).present()) continue;
                 BlockState top = chunk.getBlockState(new BlockPos(wx, h + m - 1, wz));
                 BlockState below = chunk.getBlockState(new BlockPos(wx, h + m - 2, wz));
-                BlockState above = chunk.getBlockState(new BlockPos(wx, h + m, wz));
-                if (top.getBlock() != Blocks.STONE_BRICKS || below.getBlock() != Blocks.STONE || !above.isAir()) {
+                // La superficie la rehace la villa de taiga (suelo / piezas), así que solo se exige que no sea aire.
+                if (top.isAir() || below.getBlock() != Blocks.STONE) {
                     mismatches++;
                 }
             }
@@ -369,7 +370,7 @@ public final class CityRuntimeValidation {
         log("command verified: " + command);
     }
 
-    private static void check(boolean condition, String description) {
+    static void check(boolean condition, String description) {
         if (condition) {
             TrapicheoCity.LOGGER.info("[city-validate] ok - " + description);
         } else {
@@ -377,12 +378,12 @@ public final class CityRuntimeValidation {
         }
     }
 
-    private static void fail(String description) {
+    static void fail(String description) {
         FAILURES.add(description);
         TrapicheoCity.LOGGER.error("[city-validate] FAIL - " + description);
     }
 
-    private static void log(String message) {
+    static void log(String message) {
         TrapicheoCity.LOGGER.info("[city-validate] " + message);
     }
 
