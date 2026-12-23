@@ -54,8 +54,17 @@ dependencies {
 	// Fabric API.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
+	// Tests unitarios (planificación pura de mesetas y plantillas NBT)
+	testImplementation platform("org.junit:junit-bom:5.14.2")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
 	// TerraBlender (needed to add an Overworld biome).
 	implementation "com.github.glitchfiend:TerraBlender-fabric:${project.minecraft_version}-${project.terrablender_version}"
+}
+
+tasks.named("test") {
+	useJUnitPlatform()
 }
 
 processResources {
